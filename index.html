@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Thassio Leal, tatuador e pintor em Teresina</title>
+<meta name="description" content="Tatuagens em preto e cinza ou coloridas e quadros em acrílica sobre tela, em Teresina. Veja um quadro na sua parede e fale comigo pelo WhatsApp.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#ffffff">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Radio+Canada+Big:wght@400..700&display=swap">
+<link rel="stylesheet" href="estilo.css">
+<script>
+/* Abertura: uma vez por visita; não aparece em link direto para uma seção nem para quem pede menos movimento */
+(() => {
+  const pedido = new URLSearchParams(location.search).get('abertura'), raiz = document.documentElement;
+  let vista = false;
+  try { vista = !!sessionStorage.getItem('thassio:abertura'); sessionStorage.setItem('thassio:abertura', '1'); } catch {}
+  if (pedido === '0' || (pedido !== '1' && (vista || location.hash.length > 1 || matchMedia('(prefers-reduced-motion:reduce)').matches))) return;
+  raiz.classList.add('abrindo');
+  setTimeout(() => raiz.classList.remove('abrindo'), 8000); // se algo falhar, o site aparece assim mesmo
+})();
+</script>
+</head>
+<body>
+<a class="pular" href="#quadros">Ir para os quadros</a>
+
+<header class="inicio" id="inicio">
+  <nav aria-label="Seções">
+    <a href="#quadros">Quadros</a>
+    <a href="#parede">Na sua parede</a>
+    <a href="#tatuagens">Tatuagens</a>
+    <a href="#artista">O artista</a>
+  </nav>
+  <h1 id="nome"><span>Thassio Leal</span></h1>
+  <div class="palco" id="palco">
+    <div class="lado pele"><img src="fotos/pele.jpg" srcset="fotos/pele-m.jpg 900w, fotos/pele.jpg 1440w" sizes="100vw" alt="Tatuagem de um homem barbudo com um corvo na cabeça, na perna" draggable="false"></div>
+    <div class="lado tela"><img src="fotos/tela.jpg" srcset="fotos/tela-m.jpg 1000w, fotos/tela.jpg 2000w" sizes="100vw" alt="Quadro Nebula: mulher de cabelo rosa e óculos verdes" draggable="false"></div>
+    <a class="botao claro cta-pele" data-zap="Oi, Thassio! Vim pelo site e quero fazer uma tatuagem.">Quero tatuar</a>
+    <a class="botao claro cta-tela" data-zap="Oi, Thassio! Vim pelo site e quero um quadro.">Quero um quadro</a>
+    <div class="puxador" id="puxador" role="slider" tabindex="0" aria-label="Divisão entre pele e tela" aria-valuemin="12" aria-valuemax="88" aria-valuenow="50">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 6l-6 6 6 6M15 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    </div>
+  </div>
+</header>
+
+<main>
+  <section class="quadros" id="quadros" aria-label="Quadros">
+    <div class="cor" id="cor" aria-hidden="true"></div>
+    <div class="obra-texto" id="obraTexto" aria-live="polite">
+      <h2 id="obraNome"></h2>
+      <p id="obraInfo"></p>
+      <div class="acoes">
+        <a class="botao cheio" id="obraZap">Quero este quadro</a>
+        <a class="botao" id="obraParede" href="#parede">Ver na parede</a>
+      </div>
+    </div>
+    <div class="obra-foto" id="obraFoto"></div>
+    <div class="miniaturas" id="miniaturas" role="group" aria-label="Escolher o quadro"></div>
+  </section>
+
+  <section class="parede" id="parede">
+    <div class="parede-topo">
+      <h2>Na sua parede</h2>
+      <p>Coloque uma foto da sua sala e arraste o quadro até o lugar. A foto não sai do seu aparelho.</p>
+    </div>
+    <div class="cena">
+      <canvas id="cena" tabindex="0" role="img" aria-label="Quadro na parede. Use as setas do teclado para mover."></canvas>
+    </div>
+    <div class="controles">
+      <div class="escolha" id="escolhaParede" role="group" aria-label="Quadro na parede"></div>
+      <div class="ajuste" id="ajusteCor" role="group" aria-label="Cor da parede"></div>
+      <label class="ajuste" id="ajusteLargura" hidden>
+        <span>Largura da parede na foto: <output id="larguraValor">3 m</output></span>
+        <input type="range" id="largura" min="1.5" max="7" step="0.1" value="3">
+      </label>
+      <div class="acoes">
+        <label class="botao cheio">Usar foto da minha sala<input type="file" id="foto" accept="image/*"></label>
+        <button type="button" class="botao" id="salvar">Salvar imagem</button>
+        <button type="button" class="botao" id="tirar" hidden>Tirar a foto</button>
+      </div>
+      <p class="aviso" id="avisoParede" role="status"></p>
+    </div>
+  </section>
+
+  <section class="tatuagens" id="tatuagens">
+    <div class="tatu-topo">
+      <h2>Tatuagens</h2>
+      <a class="botao cheio" data-zap="Oi, Thassio! Vim pelo site e quero fazer uma tatuagem.">Quero tatuar</a>
+    </div>
+    <div class="grade" id="grade"></div>
+    <button type="button" class="botao ver-todas" id="verTodas">Ver todas</button>
+  </section>
+
+  <section class="artista" id="artista">
+    <img class="retrato" src="fotos/artista.jpg" width="720" height="765" loading="lazy" alt="Thassio Leal sentado abaixo do quadro Primavera">
+    <div>
+      <h2>O artista</h2>
+      <p>Sou tatuador em Teresina e, desde 2026, também pinto em acrílica sobre tela.</p>
+      <p>O quadro da foto é Primavera. Ele fica no salão do Orelha Bar e Cozinha.</p>
+      <img src="fotos/pintando.jpg" width="660" height="880" loading="lazy" alt="Thassio de costas, pintando o quadro Bravio no cavalete">
+    </div>
+  </section>
+</main>
+
+<footer class="fim" id="contato">
+  <div class="duas" id="duas">
+    <div class="tinta-rosa" id="tintaRosa"></div>
+    <a class="metade" data-zap="Oi, Thassio! Vim pelo site e quero fazer uma tatuagem."><span>Quero tatuar</span></a>
+    <a class="metade" data-zap="Oi, Thassio! Vim pelo site e quero um quadro."><span>Quero um quadro</span></a>
+  </div>
+  <p><a href="https://www.instagram.com/thassioleall/" target="_blank" rel="noopener">@thassioleall</a></p>
+</footer>
+
+<dialog id="janela" aria-label="Foto ampliada">
+  <div class="janela-fundo" id="janelaFundo"></div><div id="janelaPalco"></div>
+  <button type="button" class="botao cheio" id="fechar">Fechar</button>
+  <div class="passa"><button type="button" class="botao cheio" id="anterior">Anterior</button><button type="button" class="botao cheio" id="proxima">Próxima</button></div>
+</dialog>
+
+<script src="dados.js"></script>
+<script src="pincel.js"></script>
+<script src="app.js"></script>
+<script src="parede.js"></script>
+<script src="abertura.js"></script>
+</body>
+</html>
