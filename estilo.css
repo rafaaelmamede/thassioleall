@@ -20,7 +20,7 @@ h2{font-size:clamp(44px,6.4vw,88px);line-height:.98;font-weight:700;letter-spaci
 
 /* Início */
 .inicio{height:100svh;min-height:600px;display:flex;flex-direction:column}
-.inicio nav{display:flex;flex-wrap:wrap;gap:4px clamp(14px,2.4vw,34px);padding:14px var(--margem) 0;font-weight:600;font-size:16px}
+.inicio nav{position:relative;z-index:2;display:flex;flex-wrap:wrap;gap:4px clamp(14px,2.4vw,34px);padding:14px var(--margem) 0;font-weight:600;font-size:16px}
 .inicio nav a{text-decoration:none;padding:6px 0}
 .inicio nav a:hover{text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px}
 h1{padding:0 var(--margem);font-size:15vw;font-weight:700;letter-spacing:-.045em;line-height:.98;white-space:nowrap;padding-bottom:.06em}
